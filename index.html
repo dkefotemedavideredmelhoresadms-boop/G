@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FNaF 3D Mobile</title>
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/minalien/aframe-joystick-controls@master/dist/aframe-joystick-controls.min.js"></script>
+    
+    <style>
+        body { margin: 0; overflow: hidden; font-family: 'Courier New', Courier, monospace; }
+        
+        /* Tela Inicial */
+        #menu-inicial {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: black;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            color: red;
+        }
+
+        h1 { font-size: 5rem; text-shadow: 2px 2px 10px #550000; margin-bottom: 20px; }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:active { background: white; color: black; }
+
+        /* Botão de Pulo na Tela */
+        #jump-button {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: none; /* Escondido no menu */
+            z-index: 100;
+            border: 2px solid white;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="menu-inicial">
+        <h1>FNaF</h1>
+        <button onclick="iniciarJogo()">INICIAR</button>
+    </div>
+
+    <button id="jump-button" ontouchstart="pular()">PULO</button>
+
+    <a-scene joystick-controls>
+        <a-sky color="#050505"></a-sky>
+
+        <a-plane position="0 0 0" rotation="-90 0 0" width="1000" height="1000" color="#111"></a-plane>
+        
+        <a-grid static-body></a-grid>
+
+        <a-entity id="rig" position="0 1.6 0">
+            <a-camera id="camera" look-controls="pointerLockEnabled: true" wasd-controls="acceleration: 20">
+            </a-camera>
+        </a-entity>
+
+        <a-light type="ambient" color="#222"></a-light>
+        <a-light type="point" position="0 3 0" intensity="0.5"></a-light>
+    </a-scene>
+
+    <script>
+        function iniciarJogo() {
+            // Esconde o menu e mostra o botão de pulo
+            document.getElementById('menu-inicial').style.display = 'none';
+            document.getElementById('jump-button').style.display = 'block';
+            
+            // Ativa o áudio ou outras funções se necessário
+            console.log("Jogo Iniciado");
+        }
+
+        function pular() {
+            const player = document.querySelector('#rig');
+            let pos = player.getAttribute('position');
+            
+            // Simulação simples de pulo (animação manual)
+            if (pos.y <= 1.6) { // Só pula se estiver no chão
+                player.setAttribute('animation', "property: position; to: " + pos.x + " 3 " + pos.z + "; dur: 300; easing: easeOutQuad");
+                
+                setTimeout(() => {
+                    player.setAttribute('animation', "property: position; to: " + pos.x + " 1.6 " + pos.z + "; dur: 300; easing: easeInQuad");
+                }, 300);
+            }
+        }
+    </script>
+</body>
+</html>
